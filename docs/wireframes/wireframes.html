@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFlow - Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estils addicionals per reforçar l'aspecte de wireframe */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            /* gray-100 */
+        }
+
+        .wireframe-border {
+            border: 2px solid #9ca3af;
+            /* gray-400 */
+        }
+
+        .wireframe-dashed {
+            border: 2px dashed #9ca3af;
+            /* gray-400 */
+            background-color: #e5e7eb;
+            /* gray-200 */
+        }
+
+        /* Creador de la típica caixa amb una 'X' per a imatges en wireframes */
+        .image-placeholder {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before,
+        .image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-bottom: 2px solid #9ca3af;
+            transform-origin: center;
+        }
+
+        .image-placeholder::before {
+            transform: rotate(45deg) scale(1.5);
+        }
+
+        .image-placeholder::after {
+            transform: rotate(-45deg) scale(1.5);
+        }
+    </style>
+</head>
+
+<body class="text-gray-800 antialiased">
+
+    <!-- ==========================================
+         VISTA 1: INICI DE SESSIÓ (LOGIN)
+         ========================================== -->
+    <div id="login-view" class="flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="bg-white p-8 wireframe-border w-full max-w-md flex flex-col gap-6 shadow-sm">
+
+            <!-- Logo Placeholder -->
+            <div class="h-24 wireframe-dashed flex items-center justify-center">
+                <span class="font-bold text-gray-500 tracking-widest text-lg">LOGO GYMFLOW</span>
+            </div>
+
+            <h2 class="text-2xl font-bold text-center text-gray-700">Inici de sessió</h2>
+
+            <!-- Formulari -->
+            <form class="flex flex-col gap-5" onsubmit="event.preventDefault(); showDashboard();">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-gray-600 uppercase tracking-wider">Correu electrònic</label>
+                    <div class="h-12 bg-gray-50 wireframe-border flex items-center px-4">
+                        <span class="text-gray-400">Correu electrònic</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-gray-600 uppercase tracking-wider">Contrasenya</label>
+                    <div class="h-12 bg-gray-50 wireframe-border flex items-center px-4">
+                        <span class="text-gray-400">*************</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 wireframe-border bg-gray-50"></div>
+                        <span class="text-gray-600">Recorda'm</span>
+                    </div>
+                    <span class="text-gray-500 underline cursor-pointer">Has oblidat la contrasenya?</span>
+                </div>
+
+                <!-- Botó d'acció principal -->
+                <button type="submit"
+                    class="mt-2 h-14 bg-gray-600 text-white font-bold wireframe-border hover:bg-gray-700 transition-colors uppercase tracking-widest">
+                    Entrar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ==========================================
+         VISTA 2: TAULER (DASHBOARD)
+         ========================================== -->
+    <div id="dashboard-view" class="hidden h-screen flex flex-col md:flex-row w-full">
+
+        <!-- Navegació Lateral (Sidebar) -->
+        <aside
+            class="w-full md:w-64 bg-white wireframe-border border-l-0 border-t-0 border-b-0 flex flex-col z-10 shrink-0">
+            <!-- Capçalera Sidebar -->
+            <div class="h-20 wireframe-border border-l-0 border-r-0 border-t-0 flex items-center justify-center p-4">
+                <div class="w-full h-full wireframe-dashed flex items-center justify-center">
+                    <span class="font-bold text-gray-500">LOGO</span>
+                </div>
+            </div>
+
+            <!-- Menú de navegació -->
+            <nav class="flex-1 p-4 space-y-3 overflow-y-auto">
+
+                <button onclick="showView('dashboard-content')"
+                    class="w-full h-12 bg-gray-200 wireframe-border flex items-center px-4 text-left">
+                    Tauler
+                </button>
+
+                <button onclick="showView('members-view')"
+                    class="w-full h-12 wireframe-border flex items-center px-4 text-left">
+                    Llista de socis
+                </button>
+
+                <button onclick="showView('calendar-view')"
+                    class="w-full h-12 wireframe-border flex items-center px-4 text-left">
+                    Calendari
+                </button>
+
+                <button onclick="showView('routines-view')"
+                    class="w-full h-12 wireframe-border flex items-center px-4 text-left">
+                    Rutines
+                </button>
+
+                <button onclick="showView('member-home-view')"
+                    class="w-full h-12 wireframe-border flex items-center px-4 text-left">
+                    Inici del soci
+                </button>
+
+                <button onclick="showView('member-calendar-view')"
+                    class="w-full h-12 wireframe-border flex items-center px-4 text-left">
+                    Calendari del soci
+                </button>
+
+            </nav>
+
+
+
+            <!-- Peu Sidebar -->
+            <div class="p-4 wireframe-border border-l-0 border-r-0 border-b-0">
+                <button onclick="showLogin()"
+                    class="w-full h-12 wireframe-border text-gray-600 font-bold hover:bg-gray-100 flex items-center justify-center gap-2">
+                    <div class="w-4 h-4 border-2 border-gray-400"></div>
+                    Tancar sessió
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contingut Principal -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-gray-50">
+
+            <!-- Capçalera Superior -->
+            <header
+                class="h-20 bg-white wireframe-border border-l-0 border-r-0 border-t-0 flex items-center justify-between px-6 md:px-10 shrink-0">
+                <h1 class="text-2xl font-bold text-gray-800">Tauler General</h1>
+
+                <div class="flex items-center gap-4">
+                    <!-- Icones acció -->
+                    <div class="w-8 h-8 rounded-full wireframe-border"></div>
+                    <!-- Perfil usuari -->
+                    <div class="flex items-center gap-3">
+                        <div class="hidden md:flex flex-col text-right">
+                            <span class="text-sm font-bold text-gray-700">Nom Administrador</span>
+                            <span class="text-xs text-gray-500">Rol: Recepció</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-full wireframe-dashed image-placeholder"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Àrea desplaçable de contingut -->
+            <div id="dashboard-content" class="flex-1 overflow-y-auto p-6 md:p-10">
+                <!-- Títol secció -->
+                <div class="mb-6">
+                    <div class="w-48 h-6 bg-gray-300 wireframe-border"></div>
+                </div>
+
+                <!-- Targetes de Resum (Kpis) - Patró F / Jerarquia -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Targeta 1 -->
+                    <div class="bg-white p-6 wireframe-border flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div class="w-24 h-4 bg-gray-200"></div>
+                            <div class="w-6 h-6 wireframe-border"></div>
+                        </div>
+                        <div class="w-32 h-10 bg-gray-300 mt-2"></div>
+                        <div class="w-40 h-3 bg-gray-200 mt-auto"></div>
+                    </div>
+                    <!-- Targeta 2 -->
+                    <div class="bg-white p-6 wireframe-border flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div class="w-24 h-4 bg-gray-200"></div>
+                            <div class="w-6 h-6 wireframe-border"></div>
+                        </div>
+                        <div class="w-32 h-10 bg-gray-300 mt-2"></div>
+                        <div class="w-40 h-3 bg-gray-200 mt-auto"></div>
+                    </div>
+                    <!-- Targeta 3 -->
+                    <div class="bg-white p-6 wireframe-border flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div class="w-24 h-4 bg-gray-200"></div>
+                            <div class="w-6 h-6 wireframe-border"></div>
+                        </div>
+                        <div class="w-32 h-10 bg-gray-300 mt-2"></div>
+                        <div class="w-40 h-3 bg-gray-200 mt-auto"></div>
+                    </div>
+                    <!-- Targeta 4 -->
+                    <div class="bg-white p-6 wireframe-border flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div class="w-24 h-4 bg-gray-200"></div>
+                            <div class="w-6 h-6 wireframe-border"></div>
+                        </div>
+                        <div class="w-32 h-10 bg-gray-300 mt-2"></div>
+                        <div class="w-40 h-3 bg-gray-200 mt-auto"></div>
+                    </div>
+                </div>
+
+                <!-- Secció de contingut mixt (Gràfic i Llista) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Espai per a Gràfic (Proporció Àuria / Terços aplicat a l'espai) -->
+                    <div class="lg:col-span-2 bg-white wireframe-border flex flex-col min-h-[400px]">
+                        <div class="p-4 border-b-2 border-gray-400 flex justify-between items-center">
+                            <div class="w-48 h-5 bg-gray-300"></div>
+                            <div class="w-24 h-8 wireframe-border bg-gray-100"></div>
+                        </div>
+                        <div class="flex-1 p-6 flex flex-col gap-4">
+                            <!-- Placeholder del gràfic -->
+                            <div
+                                class="w-full flex-1 wireframe-dashed flex items-center justify-center image-placeholder">
+                                <span class="bg-white px-4 py-2 font-bold text-gray-500 z-10 wireframe-border">Espai per
+                                    al gràfic d'assistència</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espai per a llista de properes classes o usuaris recents -->
+                    <div class="bg-white wireframe-border flex flex-col min-h-[400px]">
+                        <div class="p-4 border-b-2 border-gray-400">
+                            <div class="w-40 h-5 bg-gray-300"></div>
+                        </div>
+                        <div class="flex-1 p-4 flex flex-col gap-4 overflow-y-auto">
+                            <!-- Element llista 1 -->
+                            <div
+                                class="flex items-center gap-4 p-3 border-2 border-transparent hover:wireframe-border transition-all">
+                                <div class="w-10 h-10 wireframe-dashed rounded-full shrink-0"></div>
+                                <div class="flex flex-col gap-2 flex-1">
+                                    <div class="w-3/4 h-4 bg-gray-300"></div>
+                                    <div class="w-1/2 h-3 bg-gray-200"></div>
+                                </div>
+                            </div>
+                            <!-- Element llista 2 -->
+                            <div
+                                class="flex items-center gap-4 p-3 border-2 border-transparent hover:wireframe-border transition-all">
+                                <div class="w-10 h-10 wireframe-dashed rounded-full shrink-0"></div>
+                                <div class="flex flex-col gap-2 flex-1">
+                                    <div class="w-full h-4 bg-gray-300"></div>
+                                    <div class="w-2/3 h-3 bg-gray-200"></div>
+                                </div>
+                            </div>
+                            <!-- Element llista 3 -->
+                            <div
+                                class="flex items-center gap-4 p-3 border-2 border-transparent hover:wireframe-border transition-all">
+                                <div class="w-10 h-10 wireframe-dashed rounded-full shrink-0"></div>
+                                <div class="flex flex-col gap-2 flex-1">
+                                    <div class="w-4/5 h-4 bg-gray-300"></div>
+                                    <div class="w-1/2 h-3 bg-gray-200"></div>
+                                </div>
+                            </div>
+                            <!-- Element llista 4 -->
+                            <div
+                                class="flex items-center gap-4 p-3 border-2 border-transparent hover:wireframe-border transition-all">
+                                <div class="w-10 h-10 wireframe-dashed rounded-full shrink-0"></div>
+                                <div class="flex flex-col gap-2 flex-1">
+                                    <div class="w-3/4 h-4 bg-gray-300"></div>
+                                    <div class="w-1/3 h-3 bg-gray-200"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 border-t-2 border-gray-400">
+                            <div
+                                class="w-full h-10 wireframe-border flex items-center justify-center font-bold text-gray-500 cursor-pointer hover:bg-gray-100">
+                                Veure-ho tot
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PANTALLA: LLISTA DE SOCIS -->
+            <div id="members-view" class="hidden flex-1 overflow-y-auto p-6 md:p-10">
+                <h2 class="text-2xl font-bold mb-6">Llista de socis</h2>
+
+                <input type="text" placeholder="Cercar soci..." class="w-full p-3 mb-6 wireframe-border bg-white">
+
+                <div class="bg-white wireframe-border p-4 space-y-4">
+                    <button onclick="showView('member-detail-view')"
+                        class="block w-full text-left p-4 wireframe-border hover:bg-gray-100">
+                        <strong>Anna García</strong><br>
+                        <span class="text-gray-500">anna@email.com · Soci actiu</span>
+                    </button>
+
+                    <button onclick="showView('member-detail-view')"
+                        class="block w-full text-left p-4 wireframe-border hover:bg-gray-100">
+                        <strong>Marc López</strong><br>
+                        <span class="text-gray-500">marc@email.com · Soci actiu</span>
+                    </button>
+
+                    <button onclick="showView('member-detail-view')"
+                        class="block w-full text-left p-4 wireframe-border hover:bg-gray-100">
+                        <strong>Laura Pérez</strong><br>
+                        <span class="text-gray-500">laura@email.com · Soci pendent</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANTALLA: DETALL DEL SOCI -->
+            <div id="member-detail-view" class="hidden flex-1 overflow-y-auto p-6 md:p-10">
+                <h2 class="text-2xl font-bold mb-6">Detall del soci</h2>
+
+                <div class="bg-white wireframe-border p-6 space-y-4">
+                    <div class="w-20 h-20 rounded-full wireframe-dashed"></div>
+                    <p><strong>Nom:</strong> Anna García</p>
+                    <p><strong>Correu:</strong> anna@email.com</p>
+                    <p><strong>Telèfon:</strong> 600 000 000</p>
+                    <p><strong>Quota:</strong> Mensual</p>
+                    <p><strong>Estat:</strong> Actiu</p>
+
+                    <button class="p-3 wireframe-border">Editar dades</button>
+                    <button class="p-3 wireframe-border">Exporta PDF (futur)</button>
+                </div>
+
+                <button onclick="showView('members-view')" class="mt-4 p-3 wireframe-border">
+                    Tornar a la llista
+                </button>
+            </div>
+
+            <!-- PANTALLA: CALENDARI DE RESERVES -->
+            <div id="calendar-view" class="hidden flex-1 overflow-y-auto p-6 md:p-10">
+                <h2 class="text-2xl font-bold mb-6">Calendari de reserves</h2>
+
+                <div class="bg-white wireframe-border p-6">
+                    <p class="mb-4">Selecciona una activitat:</p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="p-4 wireframe-border">Dilluns<br>Yoga · 09:00</div>
+                        <div class="p-4 wireframe-border">Dimarts<br>Spinning · 10:30</div>
+                        <div class="p-4 wireframe-border">Dimecres<br>Pilates · 18:00</div>
+                        <div class="p-4 wireframe-border">Dijous<br>Yoga · 11:00</div>
+                        <div class="p-4 wireframe-border">Divendres<br>Fitness · 17:00</div>
+                        <div class="p-4 wireframe-border">Dissabte<br>Spinning · 10:00</div>
+                    </div>
+
+                    <button class="mt-6 p-3 wireframe-border">Confirmar reserva</button>
+                </div>
+            </div>
+
+            <!-- PANTALLA: RUTINES -->
+            <div id="routines-view" class="hidden flex-1 overflow-y-auto p-6 md:p-10">
+                <h2 class="text-2xl font-bold mb-6">Rutines</h2>
+
+                <div class="bg-white wireframe-border p-6 space-y-4">
+                    <div class="p-4 wireframe-border">Rutina de força</div>
+                    <div class="p-4 wireframe-border">Rutina cardiovascular</div>
+                    <div class="p-4 wireframe-border">Rutina de flexibilitat</div>
+                </div>
+            </div>
+
+            <!-- PANTALLA 5: INICI DEL SOCI (MÒBIL) -->
+            <div id="member-home-view" class="hidden flex-1 overflow-y-auto p-6">
+                <div class="mx-auto max-w-[360px] min-h-[650px] bg-white wireframe-border p-5 flex flex-col">
+
+                    <header class="flex justify-between items-center mb-8">
+                        <strong class="text-xl">GYMFLOW</strong>
+                        <button class="w-10 h-10 wireframe-border rounded-full">?</button>
+                    </header>
+
+                    <h2 class="text-2xl font-bold mb-2">Hola, Anna!</h2>
+                    <p class="text-gray-500 mb-6">Benvinguda de nou al gimnàs</p>
+
+                    <div class="wireframe-border p-4 mb-4">
+                        <h3 class="font-bold mb-2">La meva quota</h3>
+                        <p>Estat: Activa</p>
+                        <p>Propera renovació: 15/01/2027</p>
+                    </div>
+
+                    <div class="wireframe-border p-4 mb-4">
+                        <h3 class="font-bold mb-2">Propera reserva</h3>
+                        <p>Yoga · Dilluns · 09:00</p>
+                    </div>
+
+                    <h3 class="font-bold mb-3">Accions ràpides</h3>
+
+                    <button onclick="showView('member-calendar-view')" class="wireframe-border p-4 mb-3 text-left">
+                        Reservar una activitat
+                    </button>
+
+                    <button class="wireframe-border p-4 mb-3 text-left">
+                        Les meves reserves
+                    </button>
+
+                    <div class="flex justify-center my-4">
+                        <button class="w-14 h-14 rounded-full wireframe-border text-2xl"
+                            title="Micròfon (funció futura)">
+                            🎤
+                        </button>
+                    </div>
+
+                    <nav class="mt-auto border-t-2 border-gray-400 pt-4 flex justify-around text-sm">
+                        <span>Inici</span>
+                        <span>Activitats</span>
+                        <span>Perfil</span>
+                    </nav>
+
+                </div>
+            </div>
+
+            <!-- PANTALLA 6: CALENDARI DEL SOCI (MÒBIL) -->
+            <div id="member-calendar-view" class="hidden flex-1 overflow-y-auto p-6">
+                <div class="mx-auto max-w-[360px] min-h-[650px] bg-white wireframe-border p-5">
+
+                    <header class="flex justify-between items-center mb-8">
+                        <button onclick="showView('member-home-view')" class="wireframe-border p-2">←</button>
+                        <strong class="text-xl">Reservar activitat</strong>
+                        <button class="wireframe-border p-2">?</button>
+                    </header>
+
+                    <h2 class="text-xl font-bold mb-4">Desembre 2026</h2>
+
+                    <div class="grid grid-cols-7 gap-1 text-center mb-6">
+                        <span>Dl</span><span>Dt</span><span>Dc</span>
+                        <span>Dj</span><span>Dv</span><span>Ds</span><span>Dg</span>
+                        <span class="p-2">1</span><span class="p-2">2</span>
+                        <span class="p-2">3</span><span class="p-2">4</span>
+                        <span class="p-2">5</span><span class="p-2">6</span>
+                        <span class="p-2">7</span><span class="p-2">8</span>
+                        <span class="p-2">9</span><span class="p-2">10</span>
+                        <span class="p-2">11</span><span class="p-2">12</span>
+                        <span class="p-2">13</span><span class="p-2">14</span>
+                        <span class="p-2">15</span><span class="p-2">16</span>
+                        <span class="p-2">17</span><span class="p-2">18</span>
+                        <span class="p-2">19</span><span class="p-2">20</span>
+                    </div>
+
+                    <h3 class="font-bold mb-3">Activitats disponibles</h3>
+
+                    <div class="wireframe-border p-3 mb-3">
+                        <strong>Yoga</strong>
+                        <p>Dilluns · 09:00</p>
+                        <p>5 places disponibles</p>
+                        <button class="wireframe-border p-2 mt-2">Seleccionar</button>
+                    </div>
+
+                    <div class="wireframe-border p-3 mb-3">
+                        <strong>Spinning</strong>
+                        <p>Dimarts · 10:30</p>
+                        <p>3 places disponibles</p>
+                        <button class="wireframe-border p-2 mt-2">Seleccionar</button>
+                    </div>
+
+                    <div class="wireframe-border p-3 mb-3">
+                        <strong>Pilates</strong>
+                        <p>Dimecres · 18:00</p>
+                        <p>8 places disponibles</p>
+                        <button class="wireframe-border p-2 mt-2">Seleccionar</button>
+                    </div>
+
+                    <button class="w-full wireframe-border p-3 mt-4 font-bold">
+                        Confirmar reserva
+                    </button>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts per a la interacció bàsica del prototip -->
+    <script>
+        const loginView = document.getElementById('login-view');
+        const dashboardView = document.getElementById('dashboard-view');
+
+        function showDashboard() {
+            loginView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            dashboardView.classList.add('flex');
+        }
+
+        function showLogin() {
+            dashboardView.classList.add('hidden');
+            dashboardView.classList.remove('flex');
+            loginView.classList.remove('hidden');
+        }
+
+        function showView(viewId) {
+            const views = [
+                'dashboard-content',
+                'members-view',
+                'member-detail-view',
+                'calendar-view',
+                'routines-view',
+                'member-home-view',
+                'member-calendar-view'
+            ];
+
+            views.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+    </script>
+</body>
+
+</html>
