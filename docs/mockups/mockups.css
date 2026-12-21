@@ -1,0 +1,329 @@
+/* ============================================================
+   GymFlow · Mockups de l'app del Soci (setmana 11)
+   Distribució de pantalles. Els components (botons, xips,
+   diàleg...) són a ../disseny/components.css.
+   REGLA: cap color escrit a mà, només var(--...) de tokens.css.
+   ============================================================ */
+
+/* Al mòbil, l'app ocupa tota la pantalla.
+   A l'ordinador, la mostrem dins d'un «telèfon» de 360 px centrat. */
+body {
+  min-height: 100vh;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--color-surface);
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: var(--space-xl) 0;
+    background: var(--color-disabled);
+  }
+
+  .app {
+    min-height: 720px;
+    overflow: visible;
+    border-radius: var(--radius-m);
+    box-shadow: 0 0 0 1px var(--color-outline);
+  }
+}
+
+/* Les pantalles es mostren d'una en una (prototip.js) */
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pantalla[hidden] {
+  display: none;
+}
+
+/* ---------- Capçalera ---------- */
+.capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  min-height: 64px;
+  padding: var(--space-s) var(--space-s) var(--space-s) var(--space-m);
+  background: var(--color-surface-container);
+  border-bottom: 1px solid var(--color-disabled);
+}
+
+/* ---------- Cos de la pantalla (marge de 16 px del frame mòbil) ---------- */
+.cos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  flex: 1;
+  padding: var(--space-m);
+  /* deixem lloc perquè la barra inferior no tapi el contingut */
+  padding-bottom: calc(80px + var(--space-m));
+}
+
+/* ---------- INICI ---------- */
+
+/* Jerarquia visual: la propera classe és el primer i el més gran */
+.propera {
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.propera .etiqueta {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1px;
+}
+
+.propera .dades {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.propera .boto-outlined {
+  align-self: flex-start;
+  border-color: var(--color-on-primary);
+}
+
+.fila-icona {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.targeta-enllac {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--size-touch-target);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.targeta-enllac:hover {
+  border-color: var(--color-outline);
+}
+
+.boto-ample {
+  width: 100%;
+}
+
+/* Espai reservat per al mode entrenament (micròfon), setmanes 31-35 */
+.microfon {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-label);
+  color: var(--color-on-surface-variant);
+}
+
+.microfon .boto-icona {
+  width: 64px;
+  height: 64px;
+  border: 2px dashed var(--color-outline);
+}
+
+/* ---------- CALENDARI ---------- */
+.dies {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-s);
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-label);
+  cursor: pointer;
+}
+
+.dia strong {
+  font-size: var(--font-size-body);
+}
+
+.dia:hover {
+  background: var(--color-secondary);
+}
+
+/* Dia seleccionat: fons primary + negreta (no només el color) */
+.dia[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.xips {
+  display: flex;
+  gap: var(--space-s);
+  overflow-x: auto;
+  padding: var(--space-s) 0;
+}
+
+.llista-classes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Agrupació: hora, sala i places dins de la mateixa targeta */
+.classe .capcalera-classe {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.classe .detalls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label);
+}
+
+.classe .detalls span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.classe .avis-ple {
+  color: var(--color-on-surface);
+}
+
+.classe .boto {
+  align-self: flex-start;
+}
+
+.buit {
+  padding: var(--space-l);
+  text-align: center;
+  color: var(--color-on-surface-variant);
+}
+
+/* ---------- Barra de navegació inferior (4 destinacions) ---------- */
+.nav-inferior {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: auto;
+  background: var(--color-surface-container);
+  border-top: 1px solid var(--color-disabled);
+}
+
+.nav-inferior button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 80px;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  font: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.nav-inferior .pastilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--radius-full);
+}
+
+/* Element actiu: pastilla de color + negreta (no només el color) */
+.nav-inferior button[aria-current="page"] {
+  color: var(--color-on-surface);
+  font-weight: var(--font-weight-bold);
+}
+
+.nav-inferior button[aria-current="page"] .pastilla {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+/* ---------- Snackbar (a sobre de la barra inferior) ---------- */
+.zona-snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + var(--space-m));
+  z-index: 10;
+  width: min(328px, calc(100% - 2 * var(--space-m)));
+  transform: translateX(-50%);
+}
+
+.zona-snackbar .snackbar {
+  justify-content: space-between;
+}
+
+.zona-snackbar .boto-text {
+  min-height: 40px;
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (min-width: 600px) {
+  /* A l'ordinador, el missatge surt dins del «telèfon» */
+  .zona-snackbar {
+    position: absolute;
+  }
+}
+
+/* Si l'usuari demana menys animacions, les traiem */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 600px) {
+  /* Cantonades arrodonides del «telèfon» */
+  .app > .pantalla > .capcalera {
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+  }
+
+  .nav-inferior {
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
+  }
+}
+
+/* Els 4 filtres caben a 360 px: una mica menys de farciment lateral (12 px) */
+.xips .xip {
+  padding: 0 calc(var(--space-s) + var(--space-xs));
+}
