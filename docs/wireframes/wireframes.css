@@ -1,0 +1,713 @@
+/* ============================================================
+   GymFlow · Wireframes de baixa fidelitat (setmana 10)
+   Només grisos: el color arriba a la setmana 11 (mockups).
+   Totes les mides són múltiples de 8 (o de 4 per als detalls).
+   ============================================================ */
+
+:root {
+  /* Escala de grisos del wireframe (no són colors de marca) */
+  --wf-fons: #F2F2F2;
+  --wf-caixa: #FFFFFF;
+  --wf-farciment: #D9D9D9;
+  --wf-farciment-clar: #EBEBEB;
+  --wf-vora: #767676;
+  --wf-text: #222222;
+  --wf-text-suau: #555555;
+
+  /* Escala d'espaiat (la mateixa que tokens.json) */
+  --s-xs: 4px;
+  --s-s: 8px;
+  --s-m: 16px;
+  --s-l: 24px;
+  --s-xl: 32px;
+  --s-xxl: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--wf-text);
+  background: var(--wf-fons);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* ---------- Barra d'eines del wireframe (no forma part del disseny) ---------- */
+.eines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-m);
+  padding: var(--s-s) var(--s-l);
+  background: var(--wf-text);
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+.eines a,
+.eines button {
+  color: #FFFFFF;
+  font: inherit;
+}
+
+.eines button {
+  min-height: 32px;
+  padding: 0 var(--s-m);
+  border: 1px solid #FFFFFF;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- Elements genèrics del wireframe ---------- */
+.caixa {
+  background: var(--wf-caixa);
+  border: 2px solid var(--wf-vora);
+}
+
+/* Lloc reservat per a imatges o logotips: caixa amb una X */
+.placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--wf-vora);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--wf-farciment) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--wf-farciment) 50%, transparent calc(50% + 1px)),
+    var(--wf-farciment-clar);
+  color: var(--wf-text-suau);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Funcionalitat futura: espai reservat (PDF, ajuda, micròfon) */
+.futur {
+  border-style: dashed !important;
+}
+
+/* Línies grises que substitueixen text de mostra */
+.linia {
+  display: block;
+  height: 12px;
+  background: var(--wf-farciment);
+}
+
+.linia.gran {
+  height: 24px;
+}
+
+.linia.curta { width: 40%; }
+.linia.mitjana { width: 64%; }
+
+/* Notes de comportament (text petit, com les anotacions de Figma) */
+.nota {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--wf-text-suau);
+}
+
+.nota::before {
+  content: "✎ ";
+}
+
+/* Botons del wireframe */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-s);
+  min-height: 48px;
+  padding: 0 var(--s-l);
+  border: 2px solid var(--wf-vora);
+  background: var(--wf-caixa);
+  color: var(--wf-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boto.principal {
+  background: var(--wf-text);
+  border-color: var(--wf-text);
+  color: #FFFFFF;
+}
+
+.boto-icona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--wf-vora);
+  border-radius: 50%;
+  background: var(--wf-caixa);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Focus visible obligatori (WCAG 2.4.7), també al wireframe */
+:focus-visible {
+  outline: 3px solid var(--wf-text);
+  outline-offset: 2px;
+}
+
+/* Camps de formulari */
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-s);
+}
+
+.camp label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.camp input {
+  min-height: 48px;
+  padding: 0 var(--s-m);
+  border: 2px solid var(--wf-vora);
+  background: var(--wf-caixa);
+  font: inherit;
+}
+
+/* Xips (filtres i estats) */
+.xip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--s-m);
+  border: 2px solid var(--wf-vora);
+  border-radius: 16px;
+  background: var(--wf-caixa);
+  font: inherit;
+  font-size: 14px;
+}
+
+.xip.actiu {
+  background: var(--wf-farciment);
+}
+
+/* Les pantalles es mostren d'una en una (wireframes.js) */
+.pantalla[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   RECEPCIÓ · ESCRIPTORI (frame de 1440 px)
+   ============================================================ */
+.frame-escriptori {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 900px;
+  margin: var(--s-l) auto;
+  background: var(--wf-fons);
+  border: 2px solid var(--wf-vora);
+}
+
+/* --- Inici de sessió (patró en Z) --- */
+.login {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 900px;
+  padding: var(--s-l);
+}
+
+.login-capcalera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-capcalera .placeholder {
+  width: 160px;
+  height: 48px;
+}
+
+.login-form {
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-l);
+  width: 100%;
+  max-width: 400px;
+  padding: var(--s-xl);
+}
+
+.login-form .accions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-m);
+}
+
+/* --- Aplicació: menú lateral + contingut --- */
+.app-recepcio {
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  min-height: 900px;
+}
+
+.calaix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-s);
+  padding: var(--s-l) var(--s-m);
+  background: var(--wf-caixa);
+  border-right: 2px solid var(--wf-vora);
+}
+
+.calaix .placeholder {
+  height: 48px;
+  margin-bottom: var(--s-l);
+}
+
+.calaix button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-m);
+  min-height: 48px;
+  padding: 0 var(--s-m);
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calaix button[aria-current="page"] {
+  background: var(--wf-farciment);
+  font-weight: 700;
+}
+
+.calaix button:disabled {
+  color: var(--wf-text-suau);
+  cursor: not-allowed;
+}
+
+.calaix .icona {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--wf-vora);
+  flex-shrink: 0;
+}
+
+.calaix .peu {
+  margin-top: auto;
+}
+
+.contingut {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  gap: var(--s-m);
+  min-height: 80px;
+  padding: 0 var(--s-l);
+  background: var(--wf-caixa);
+  border-bottom: 2px solid var(--wf-vora);
+}
+
+.barra-superior h1 {
+  font-size: 28px;
+  margin-right: auto;
+}
+
+.barra-superior .cerca {
+  width: 320px;
+}
+
+.usuari {
+  display: flex;
+  align-items: center;
+  gap: var(--s-s);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-l);
+  padding: var(--s-l);
+}
+
+/* Tauler: 4 KPI en fila + 2 columnes (proporció àuria aprox. 62/38) */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-l);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-s);
+  padding: var(--s-l);
+}
+
+.kpi .valor {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.tauler-cos {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: var(--s-l);
+}
+
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-m);
+  padding: var(--s-l);
+}
+
+.bloc h2 {
+  font-size: 22px;
+}
+
+.barra-ocupacio {
+  display: grid;
+  grid-template-columns: 96px 1fr 64px;
+  align-items: center;
+  gap: var(--s-m);
+}
+
+.barra-ocupacio .fons {
+  height: 24px;
+  border: 2px solid var(--wf-vora);
+}
+
+.barra-ocupacio .ple {
+  height: 100%;
+  background: var(--wf-farciment);
+}
+
+.llista-simple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.llista-simple li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-m);
+  padding: var(--s-m);
+  border-bottom: 1px solid var(--wf-farciment);
+}
+
+/* Llista de socis */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-s);
+}
+
+.filtres .boto {
+  margin-left: auto;
+}
+
+.taula {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--wf-caixa);
+}
+
+.taula th,
+.taula td {
+  padding: var(--s-m);
+  border-bottom: 1px solid var(--wf-farciment);
+  text-align: left;
+}
+
+.taula th {
+  font-size: 14px;
+  background: var(--wf-farciment-clar);
+}
+
+.taula tbody tr:hover {
+  background: var(--wf-farciment-clar);
+}
+
+.enllac {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 24px;
+}
+
+/* Fitxa de soci */
+.fitxa-capcalera {
+  display: flex;
+  align-items: center;
+  gap: var(--s-l);
+  padding: var(--s-l);
+}
+
+.fitxa-capcalera .avatar {
+  width: 96px;
+  height: 96px;
+}
+
+.fitxa-capcalera .accions {
+  display: flex;
+  gap: var(--s-m);
+  margin-left: auto;
+}
+
+.fitxa-cos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-l);
+}
+
+.dades {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-s) var(--s-m);
+  margin: 0;
+}
+
+.dades dt {
+  font-weight: 700;
+}
+
+.dades dd {
+  margin: 0;
+}
+
+/* Responsive bàsic: en pantalles estretes el menú lateral passa a dalt */
+@media (max-width: 960px) {
+  .app-recepcio { grid-template-columns: 1fr; }
+  .calaix { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 2px solid var(--wf-vora); }
+  .calaix .placeholder { display: none; }
+  .calaix .peu { margin-top: 0; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .tauler-cos, .fitxa-cos { grid-template-columns: 1fr; }
+  .barra-superior { flex-wrap: wrap; padding: var(--s-m); }
+  .barra-superior .cerca { width: 100%; order: 3; }
+  .taula-contenidor { overflow-x: auto; }
+}
+
+/* ============================================================
+   SOCI · MÒBIL (frame de 360 px)
+   ============================================================ */
+.frames-mobil {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-xxl);
+  padding: var(--s-l) var(--s-m);
+}
+
+.frame-mobil-titol {
+  margin-bottom: var(--s-s);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.frame-mobil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: 100%;
+  min-height: 720px;
+  background: var(--wf-caixa);
+  border: 2px solid var(--wf-vora);
+}
+
+.mobil-capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-s);
+  padding: var(--s-s) var(--s-m);
+  border-bottom: 2px solid var(--wf-farciment);
+}
+
+.mobil-capcalera .placeholder {
+  width: 120px;
+  height: 40px;
+}
+
+.mobil-capcalera h1 {
+  font-size: 22px;
+}
+
+.mobil-cos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-m);
+  flex: 1;
+  padding: var(--s-m);
+}
+
+.mobil-cos h2 {
+  font-size: 22px;
+}
+
+.targeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-s);
+  padding: var(--s-m);
+  border: 2px solid var(--wf-vora);
+  border-radius: 12px;
+}
+
+/* Jerarquia: la propera classe és l'element més gran de l'Inici */
+.targeta.destacada {
+  gap: var(--s-m);
+  padding: var(--s-l) var(--s-m);
+  border-width: 3px;
+}
+
+.targeta.destacada .titol-classe {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.targeta .fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-s);
+}
+
+.dies {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s-s);
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 2px solid var(--wf-vora);
+  border-radius: 12px;
+  background: var(--wf-caixa);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dia[aria-pressed="true"] {
+  background: var(--wf-farciment);
+  font-weight: 700;
+}
+
+.xips {
+  display: flex;
+  gap: var(--s-s);
+  overflow-x: auto;
+}
+
+.microfon {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-xs);
+  font-size: 14px;
+}
+
+.microfon .boto-icona {
+  width: 64px;
+  height: 64px;
+}
+
+/* Barra de navegació inferior: 4 destinacions */
+.nav-inferior {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--wf-vora);
+}
+
+.nav-inferior button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-xs);
+  min-height: 64px;
+  border: 0;
+  background: var(--wf-caixa);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nav-inferior .icona {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--wf-vora);
+}
+
+.nav-inferior button[aria-current="page"] {
+  font-weight: 700;
+}
+
+.nav-inferior button[aria-current="page"] .icona {
+  width: 56px;
+  border-radius: 12px;
+  background: var(--wf-farciment);
+}
+
+.etiqueta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.xip {
+  white-space: nowrap;
+}
+
+.barra-superior .cerca {
+  min-height: 48px;
+  padding: 0 var(--s-m);
+  border: 2px solid var(--wf-vora);
+  font: inherit;
+}
+
+.xips .xip {
+  padding: 0 12px;
+}

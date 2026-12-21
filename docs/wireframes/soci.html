@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFlow · Wireframes del Soci (mòbil)</title>
+  <link rel="stylesheet" href="wireframes.css">
+</head>
+
+<body>
+
+  <!-- Barra d'eines: no forma part del disseny, només serveix per revisar els wireframes -->
+  <div class="eines">
+    <a href="index.html">← Tots els wireframes</a>
+    <strong>Soci · mòbil · frame 360 px · 4 columnes · marge 16 px</strong>
+  </div>
+
+  <main class="frames-mobil">
+
+    <!-- =====================================================
+         PANTALLA 5 · INICI DEL SOCI
+         Jerarquia: la propera classe reservada va primer i és
+         l'element més gran de la pantalla.
+         ===================================================== -->
+    <div>
+      <p class="frame-mobil-titol">5 · Inici</p>
+      <section class="frame-mobil" aria-label="Inici del soci">
+
+        <header class="mobil-capcalera">
+          <div class="placeholder">Logo</div>
+          <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+        </header>
+
+        <div class="mobil-cos">
+          <h1 style="font-size: 28px">Hola, Joan</h1>
+
+          <article class="targeta destacada">
+            <span class="etiqueta">PROPERA CLASSE</span>
+            <span class="titol-classe">Títol de la classe</span>
+            <span>Dia · hora · sala</span>
+            <div class="fila">
+              <button type="button" class="boto">Veure detall</button>
+            </div>
+          </article>
+
+          <article class="targeta">
+            <div class="fila">
+              <h2>La meva rutina</h2>
+              <span>›</span>
+            </div>
+            <span class="linia mitjana"></span>
+            <span class="linia curta"></span>
+          </article>
+
+          <button type="button" class="boto principal">Reservar una classe</button>
+          <p class="nota">Porta al Calendari de reserves (pantalla 6).</p>
+
+          <!-- Funcionalitat futura: micròfon (mode entrenament amb veu) -->
+          <div class="microfon">
+            <button type="button" class="boto-icona futur" aria-label="Mode entrenament amb veu">🎤</button>
+            <span>Mode entrenament</span>
+          </div>
+        </div>
+
+        <!-- Barra de navegació inferior: 4 destinacions, sempre igual -->
+        <nav class="nav-inferior" aria-label="Navegació principal">
+          <button type="button" aria-current="page"><span class="icona"></span>Inici</button>
+          <button type="button"><span class="icona"></span>Reserves</button>
+          <button type="button"><span class="icona"></span>Rutina</button>
+          <button type="button"><span class="icona"></span>Perfil</button>
+        </nav>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         PANTALLA 6 · CALENDARI DE RESERVES
+         Cada classe és una targeta amb tota la seva informació
+         (hora, sala i places) agrupada: llei de proximitat.
+         ===================================================== -->
+    <div>
+      <p class="frame-mobil-titol">6 · Calendari de reserves</p>
+      <section class="frame-mobil" aria-label="Calendari de reserves">
+
+        <header class="mobil-capcalera">
+          <h1>Reserves</h1>
+          <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+        </header>
+
+        <div class="mobil-cos">
+          <div class="dies" role="group" aria-label="Tria el dia">
+            <button type="button" class="dia" aria-pressed="true">Dl<br>00</button>
+            <button type="button" class="dia" aria-pressed="false">Dt<br>00</button>
+            <button type="button" class="dia" aria-pressed="false">Dc<br>00</button>
+            <button type="button" class="dia" aria-pressed="false">Dj<br>00</button>
+            <button type="button" class="dia" aria-pressed="false">Dv<br>00</button>
+          </div>
+
+          <div class="xips" role="group" aria-label="Filtra per tipus de classe">
+            <button type="button" class="xip actiu">Totes</button>
+            <button type="button" class="xip">Cicle</button>
+            <button type="button" class="xip">Cos i ment</button>
+            <button type="button" class="xip">Força</button>
+          </div>
+
+          <article class="targeta">
+            <div class="fila">
+              <div>
+                <strong>Nom de la classe</strong><br>
+                <span>00:00 · Sala 0</span>
+              </div>
+              <button type="button" class="boto principal">Reservar</button>
+            </div>
+            <span>0 places lliures</span>
+          </article>
+
+          <article class="targeta">
+            <div class="fila">
+              <div>
+                <strong>Nom de la classe</strong><br>
+                <span>00:00 · Sala 0</span>
+              </div>
+              <button type="button" class="boto principal">Reservar</button>
+            </div>
+            <span>0 places lliures</span>
+          </article>
+
+          <article class="targeta">
+            <div class="fila">
+              <div>
+                <strong>Nom de la classe</strong><br>
+                <span>00:00 · Sala 0</span>
+              </div>
+              <span class="xip">⚠ Plena</span>
+            </div>
+            <button type="button" class="boto">Llista d'espera</button>
+          </article>
+
+          <p class="nota">«Reservar» obre un diàleg de confirmació. Una classe plena no es pot reservar: mostra «⚠ Plena» (icona + text) i ofereix la llista d'espera.</p>
+        </div>
+
+        <nav class="nav-inferior" aria-label="Navegació principal">
+          <button type="button"><span class="icona"></span>Inici</button>
+          <button type="button" aria-current="page"><span class="icona"></span>Reserves</button>
+          <button type="button"><span class="icona"></span>Rutina</button>
+          <button type="button"><span class="icona"></span>Perfil</button>
+        </nav>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="wireframes.js"></script>
+</body>
+
+</html>

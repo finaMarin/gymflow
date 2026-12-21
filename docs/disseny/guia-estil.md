@@ -1,6 +1,9 @@
 
 # GYMFLOW – GUÍA DE ESTILO
 
+> Versión visual (sustituye la página «Guia d'estil» de Figma): [`guia-estil.html`](guia-estil.html).
+> Valores exactos: [`tokens.json`](tokens.json) · variables CSS: [`tokens.css`](tokens.css) · componentes: [`components.css`](components.css).
+
 ## 1. Identidad visual y mood board
 
 **Nombre:** GymFlow
@@ -28,7 +31,7 @@ El logotipo estará formado por:
 **Variaciones:**
 - Versión completa: símbolo + nombre GYMFLOW.
 - Versión compacta: únicamente el símbolo.
-- Versión para fondo claro: símbolo y texto en verde oscuro.
+- Versión para fondo claro: símbolo en verde (primary) y texto en verde oscuro.
 - Versión para fondo oscuro: símbolo y texto en blanco.
 
 **Normas de uso:**
@@ -37,23 +40,28 @@ El logotipo estará formado por:
 - No girarlo.
 - Mantener un espacio libre alrededor.
 
-## 3. Paleta de colores
+## 3. Paleta de colores (por rol)
 
 Se utiliza el verde como color principal porque transmite salud, energía y bienestar.
+Los colores se nombran por su **rol** (Material Design), no por su nombre: si un día cambiamos el verde o añadimos un modo oscuro, no hay que tocar cada pantalla.
+Los valores exactos están en `docs/disseny/tokens.json` y se comprueban con `npm test`.
 
-| Color | Código | Uso |
-|---|---|---|
-| Verde principal | #0B6E4F | Botones principales y acciones |
-| Verde claro | #D9F0E5 | Fondos destacados |
-| Verde oscuro | #064E3B | Títulos y elementos importantes |
-| Blanco | #FFFFFF | Fondo de tarjetas |
-| Gris claro | #F3F4F6 | Fondo general |
-| Gris oscuro | #1C1B1F | Texto principal |
-| Gris medio | #6B7280 | Texto secundario |
-| Rojo | #B42318 | Errores |
-| Naranja | #B45309 | Avisos |
-| Azul | #2563EB | Información |
-| Verde éxito | #15803D | Confirmaciones |
+| Rol | Código | Uso | Contraste |
+|---|---|---|---|
+| primary / onPrimary | #0B6E4F / #FFFFFF | Botón principal («Reservar»), elemento activo | 6,3:1 |
+| primaryHover | #064E3B | Botón principal con el ratón encima (antes «verde oscuro») | — |
+| secondary / onSecondary | #D9F0E5 / #064E3B | Chips de filtro seleccionados, fondos destacados | 8,1:1 |
+| surface / onSurface | #F3F4F6 / #1C1B1F | Fondo general y texto normal | 15,6:1 |
+| surfaceContainer | #FFFFFF | Fondo de tarjetas y diálogos | — |
+| onSurfaceVariant | #4B5563 | Texto secundario | 6,9:1 sobre el fondo |
+| outline | #6B7280 | Bordes de campos y separadores | 4,4:1 (mín. 3:1) |
+| disabled / onDisabled | #E5E7EB / #4B5563 | Controles desactivados | 6,1:1 |
+| error / onError | #B42318 / #FFFFFF | Errores (siempre con icono y texto) | 6,6:1 |
+| success / onSuccess | #15803D / #FFFFFF | Confirmaciones («Reserva feta») | 5,0:1 |
+| warning / onWarning | #B45309 / #FFFFFF | Avisos (clase «Plena») | 5,0:1 |
+| info / onInfo | #2563EB / #FFFFFF | Información | 5,2:1 |
+
+> Cambio respecto a la primera versión: el texto secundario pasa de #6B7280 a #4B5563, porque #6B7280 sobre el fondo gris (#F3F4F6) da 4,4:1 y no llega al 4,5:1 que pide la WCAG para texto. #6B7280 se queda como color de bordes (outline), donde basta 3:1.
 
 ## 4. Tipografía
 
@@ -165,10 +173,13 @@ Se utilizan para mostrar:
 
 Se utilizan para confirmar acciones y comunicar resultados.
 
-Ejemplos:
-- «Reserva realizada correctamente».
-- «¿Quieres cancelar esta reserva?».
-- «Se ha producido un error».
+Un buen mensaje dice **qué ha pasado** y **qué puede hacer el usuario**, con sus palabras y en una sola idea. Los errores llevan icono y texto, no solo color rojo.
+
+| ✗ Mal | ✓ Bien |
+|---|---|
+| Error 409 | Aquesta classe és plena. Vols apuntar-te a la llista d'espera? |
+| Operació realitzada correctament | Reserva feta: Spinning, dimarts a les 19:00. |
+| Segur? | Vols anul·lar la reserva de Spinning de dimarts? |
 
 ## 8. Accesibilidad visual
 

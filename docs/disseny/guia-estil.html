@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFlow · Guia d'estil</title>
+  <!-- Tipografia Inter (Google Fonts). Si no carrega, es fa servir la del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 1) Tokens (variables)  2) Components  3) Estils només d'aquesta pàgina -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    .guia { max-width: 1080px; margin: 0 auto; padding: var(--space-xl) var(--space-l); display: flex; flex-direction: column; gap: var(--space-xxl); }
+    .guia > header { display: flex; flex-direction: column; gap: var(--space-s); }
+    .apartat { display: flex; flex-direction: column; gap: var(--space-l); }
+    .apartat > h2 { padding-bottom: var(--space-s); border-bottom: 2px solid var(--color-disabled); }
+    .fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-l); }
+    .mostra { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-s); padding: var(--space-l); border-radius: var(--radius-m); background: var(--color-surface-container); }
+    .mostra.fosca { background: var(--color-primary); color: var(--color-on-primary); }
+    .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: var(--space-m); }
+    .color { display: flex; flex-direction: column; border-radius: var(--radius-m); overflow: hidden; background: var(--color-surface-container); border: 1px solid var(--color-disabled); }
+    .color .mostra-color { display: flex; align-items: flex-end; min-height: 96px; padding: var(--space-m); font-weight: var(--font-weight-semibold); }
+    .color .info { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-m); font-size: var(--font-size-label); }
+    code { font-family: Consolas, "Courier New", monospace; font-size: var(--font-size-label); }
+    table { width: 100%; border-collapse: collapse; background: var(--color-surface-container); border-radius: var(--radius-m); overflow: hidden; }
+    th, td { padding: var(--space-s) var(--space-m); border-bottom: 1px solid var(--color-disabled); text-align: left; vertical-align: middle; }
+    th { font-size: var(--font-size-label); background: var(--color-secondary); color: var(--color-on-secondary); }
+    .espai { display: flex; align-items: center; gap: var(--space-m); }
+    .espai span:first-child { width: 64px; }
+    .barra-espai { height: var(--space-m); background: var(--color-primary); border-radius: var(--space-xs); }
+    .estats { overflow-x: auto; }
+    .prohibit { position: relative; opacity: 0.9; }
+    .prohibit::after { content: "✕"; position: absolute; top: calc(-1 * var(--space-s)); right: calc(-1 * var(--space-s)); display: flex; align-items: center; justify-content: center; width: var(--space-l); height: var(--space-l); border-radius: var(--radius-full); background: var(--color-error); color: var(--color-on-error); font-size: var(--font-size-label); }
+    .graella-demo { display: grid; gap: var(--space-m); padding: 0 var(--space-m); height: 96px; background: var(--color-surface-container); border: 1px solid var(--color-disabled); border-radius: var(--radius-s); }
+    .graella-demo span { background: var(--color-secondary); }
+  </style>
+</head>
+
+<body>
+  <!-- Icones (contorn, estil Material Symbols). Es fan servir amb <svg class="icona"><use href="#i-nom"></use></svg> -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-inici" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+    <symbol id="i-calendari" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-rutina" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></symbol>
+    <symbol id="i-perfil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17h.01"/></symbol>
+    <symbol id="i-microfon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-avis" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-hora" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sala" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-places" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/></symbol>
+    <symbol id="i-endavant" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <!-- Logotip: el símbol (figura en moviment) dins d'un quadrat arrodonit -->
+    <symbol id="logo-simbol" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" style="fill: var(--logo-fons)"/>
+      <g style="fill: none; stroke: var(--logo-figura); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round">
+        <circle cx="19" cy="7.5" r="2.5"/>
+        <path d="M17 12l-4 6 5 3-2 6M13 18l-5 6M17 12l6 4M17 12h-6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <main class="guia">
+    <header>
+      <span class="logo"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span>
+      <h1 class="text-display">Guia d'estil</h1>
+      <p class="text-secundari">Setmana 10 · Totes les decisions visuals de GymFlow. Els valors surten de
+        <code>docs/disseny/tokens.json</code> i aquesta pàgina només fa servir les variables de <code>tokens.css</code>.</p>
+    </header>
+
+    <!-- ============ 1. LOGOTIP ============ -->
+    <section class="apartat" aria-labelledby="t-logo">
+      <h2 id="t-logo" class="text-headline">1. Logotip</h2>
+      <div class="fila">
+        <div class="mostra">
+          <span class="logo logo-clar"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span>
+          <span class="text-label text-secundari">Completa · fons clar</span>
+        </div>
+        <div class="mostra fosca">
+          <span class="logo logo-fosc"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span>
+          <span class="text-label">Completa · fons fosc</span>
+        </div>
+        <div class="mostra">
+          <span class="logo logo-clar"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg></span>
+          <span class="text-label text-secundari">Compacta (icona de l'app)</span>
+        </div>
+      </div>
+      <p>Mida mínima: <strong>24 px</strong> d'alt el símbol. Espai lliure al voltant: com a mínim <strong>8 px</strong>.</p>
+      <div class="fila">
+        <div class="mostra" style="width: 296px"><span class="logo prohibit" style="transform: scaleX(1.5); transform-origin: left"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span><span class="text-label text-secundari">Deformat</span></div>
+        <div class="mostra"><span class="logo prohibit" style="--logo-fons: var(--color-info); --logo-text: var(--color-error)"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span><span class="text-label text-secundari">Altres colors</span></div>
+        <div class="mostra"><span class="logo prohibit" style="transform: rotate(-15deg); margin-bottom: var(--space-s)"><svg aria-hidden="true"><use href="#logo-simbol"></use></svg>GymFlow</span><span class="text-label text-secundari">Girat</span></div>
+      </div>
+      <p class="text-secundari">Prohibit: deformar-lo, canviar-ne els colors o girar-lo.</p>
+    </section>
+
+    <!-- ============ 2. PALETA PER ROLS ============ -->
+    <section class="apartat" aria-labelledby="t-color">
+      <h2 id="t-color" class="text-headline">2. Paleta de colors (per rol)</h2>
+      <p>Els colors s'anomenen pel <strong>rol</strong> que tenen, no pel nom. Cada parella «color / on-color» indica el fons i el text que va a sobre.</p>
+      <div class="paleta">
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-primary); color: var(--color-on-primary)">primary / onPrimary</div>
+          <div class="info"><code>#0B6E4F / #FFFFFF</code><span>Acció principal: botó «Reservar», element actiu del menú.</span><strong>Contrast 6,3:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-primary-hover); color: var(--color-on-primary)">primaryHover</div>
+          <div class="info"><code>#064E3B</code><span>Botó principal amb el ratolí a sobre.</span></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-secondary); color: var(--color-on-secondary)">secondary / onSecondary</div>
+          <div class="info"><code>#D9F0E5 / #064E3B</code><span>Xips de filtre seleccionats, fons destacats.</span><strong>Contrast 8,1:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-surface); color: var(--color-on-surface)">surface / onSurface</div>
+          <div class="info"><code>#F3F4F6 / #1C1B1F</code><span>Fons de l'app i text normal.</span><strong>Contrast 15,6:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-surface-container); color: var(--color-on-surface-variant)">surfaceContainer / onSurfaceVariant</div>
+          <div class="info"><code>#FFFFFF / #4B5563</code><span>Fons de targetes i diàlegs / text secundari.</span><strong>Contrast 7,6:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-surface-container); color: var(--color-on-surface); box-shadow: inset 0 0 0 4px var(--color-outline)">outline</div>
+          <div class="info"><code>#6B7280</code><span>Vores dels camps i separadors.</span><strong>Sobre el fons 4,4:1 (mín. 3:1) ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-disabled); color: var(--color-on-disabled)">disabled / onDisabled</div>
+          <div class="info"><code>#E5E7EB / #4B5563</code><span>Controls desactivats.</span></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-error); color: var(--color-on-error)">error / onError</div>
+          <div class="info"><code>#B42318 / #FFFFFF</code><span>Errors: sempre amb icona i text.</span><strong>Contrast 6,6:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-success); color: var(--color-on-success)">success / onSuccess</div>
+          <div class="info"><code>#15803D / #FFFFFF</code><span>Confirmacions: «Reserva feta».</span><strong>Contrast 5,0:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-warning); color: var(--color-on-warning)">warning / onWarning</div>
+          <div class="info"><code>#B45309 / #FFFFFF</code><span>Avisos: classe «Plena».</span><strong>Contrast 5,0:1 ✔</strong></div>
+        </div>
+        <div class="color">
+          <div class="mostra-color" style="background: var(--color-info); color: var(--color-on-info)">info / onInfo</div>
+          <div class="info"><code>#2563EB / #FFFFFF</code><span>Missatges d'informació.</span><strong>Contrast 5,2:1 ✔</strong></div>
+        </div>
+      </div>
+      <p class="text-secundari">Tots els contrastos es comproven automàticament amb <code>npm test</code> (tests/contrast.test.js).</p>
+    </section>
+
+    <!-- ============ 3. TIPOGRAFIA ============ -->
+    <section class="apartat" aria-labelledby="t-tipo">
+      <h2 id="t-tipo" class="text-headline">3. Tipografia</h2>
+      <p>Una sola família: <strong>Inter</strong> (sense serif, pensada per a pantalla). Destaquem amb el pes o el color, no amb mides noves. Interlineat 1,5 i text alineat a l'esquerra.</p>
+      <table>
+        <thead><tr><th scope="col">Nivell</th><th scope="col">Mida</th><th scope="col">Pes</th><th scope="col">Exemple</th></tr></thead>
+        <tbody>
+          <tr><td>Display (H1)</td><td>36 px</td><td>700</td><td class="text-display">Hola, Joan</td></tr>
+          <tr><td>Headline (H2)</td><td>28 px</td><td>700</td><td class="text-headline">Spinning</td></tr>
+          <tr><td>Title (H3)</td><td>22 px</td><td>600</td><td class="text-title">Reserves</td></tr>
+          <tr><td>Cos</td><td>16 px</td><td>400</td><td class="text-body">Dimarts 19:00 · Sala 2</td></tr>
+          <tr><td>Botons</td><td>16 px</td><td>600</td><td style="font-weight: var(--font-weight-semibold)">Reservar</td></tr>
+          <tr><td>Etiquetes i xips</td><td>14 px</td><td>500</td><td class="text-label">3 places lliures</td></tr>
+        </tbody>
+      </table>
+      <p class="text-secundari">Mai per sota de 12 px.</p>
+    </section>
+
+    <!-- ============ 4. ESTRUCTURA I ESPAI ============ -->
+    <section class="apartat" aria-labelledby="t-espai">
+      <h2 id="t-espai" class="text-headline">4. Estructura i espaiat</h2>
+      <p>Base de <strong>8 px</strong>: totes les mides són múltiples de 8 (o de 4 per als detalls).</p>
+      <div>
+        <div class="espai"><span><code>xs</code></span><span class="barra-espai" style="width: var(--space-xs)"></span><span>4 px</span></div>
+        <div class="espai"><span><code>s</code></span><span class="barra-espai" style="width: var(--space-s)"></span><span>8 px</span></div>
+        <div class="espai"><span><code>m</code></span><span class="barra-espai" style="width: var(--space-m)"></span><span>16 px</span></div>
+        <div class="espai"><span><code>l</code></span><span class="barra-espai" style="width: var(--space-l)"></span><span>24 px</span></div>
+        <div class="espai"><span><code>xl</code></span><span class="barra-espai" style="width: var(--space-xl)"></span><span>32 px</span></div>
+        <div class="espai"><span><code>xxl</code></span><span class="barra-espai" style="width: var(--space-xxl)"></span><span>48 px</span></div>
+      </div>
+      <p><strong>Escriptori (Recepció):</strong> 1440 px · 12 columnes · marge 24 px.</p>
+      <div class="graella-demo" style="grid-template-columns: repeat(12, 1fr)" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p><strong>Mòbil (Soci):</strong> 360 px · 4 columnes · marge 16 px.</p>
+      <div class="graella-demo" style="grid-template-columns: repeat(4, 1fr); max-width: 360px" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p>Cantonades: <code>radius.s</code> 8 px (camps, xips) · <code>radius.m</code> 12 px (targetes, diàlegs) · <code>radius.full</code> (botons).</p>
+    </section>
+
+    <!-- ============ 5. ICONES ============ -->
+    <section class="apartat" aria-labelledby="t-icones">
+      <h2 id="t-icones" class="text-headline">5. Icones</h2>
+      <p>Estil <strong>de contorn</strong>, monocromes (agafen el color del text), basades en Material Symbols. Mides: 16, 24 i 32 px. Sempre acompanyades d'un text o d'una etiqueta accessible (<code>aria-label</code>).</p>
+      <div class="fila">
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-inici"></use></svg><span class="text-label">Inici</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-calendari"></use></svg><span class="text-label">Reserves</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-rutina"></use></svg><span class="text-label">Rutina</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-perfil"></use></svg><span class="text-label">Perfil</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-ajuda"></use></svg><span class="text-label">Ajuda</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-microfon"></use></svg><span class="text-label">Micròfon</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-ok"></use></svg><span class="text-label">Fet</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-avis"></use></svg><span class="text-label">Avís</span></span>
+        <span class="mostra"><svg class="icona" aria-hidden="true"><use href="#i-error"></use></svg><span class="text-label">Error</span></span>
+      </div>
+      <div class="fila">
+        <svg class="icona s" aria-hidden="true"><use href="#i-calendari"></use></svg>
+        <svg class="icona" aria-hidden="true"><use href="#i-calendari"></use></svg>
+        <svg class="icona l" aria-hidden="true"><use href="#i-calendari"></use></svg>
+        <span class="text-label text-secundari">16 · 24 · 32 px</span>
+      </div>
+    </section>
+
+    <!-- ============ 6. CONTROLS I ESTATS ============ -->
+    <section class="apartat" aria-labelledby="t-controls">
+      <h2 id="t-controls" class="text-headline">6. Controls i estats</h2>
+      <p>Tots els botons fan com a mínim <strong>48 px</strong> d'alt. L'estat <strong>focus</strong> és obligatori (WCAG 2.4.7).</p>
+      <div class="estats">
+        <table>
+          <thead><tr><th scope="col">Tipus</th><th scope="col">Normal</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Premut</th><th scope="col">Desactivat</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Filled<br><span class="text-label text-secundari">acció principal</span></td>
+              <td><button class="boto boto-filled">Reservar</button></td>
+              <td><button class="boto boto-filled es-hover">Reservar</button></td>
+              <td><button class="boto boto-filled es-focus">Reservar</button></td>
+              <td><button class="boto boto-filled es-premut">Reservar</button></td>
+              <td><button class="boto boto-filled" disabled>Reservar</button></td>
+            </tr>
+            <tr>
+              <td>Outlined<br><span class="text-label text-secundari">secundària</span></td>
+              <td><button class="boto boto-outlined">Veure detall</button></td>
+              <td><button class="boto boto-outlined es-hover">Veure detall</button></td>
+              <td><button class="boto boto-outlined es-focus">Veure detall</button></td>
+              <td><button class="boto boto-outlined es-premut">Veure detall</button></td>
+              <td><button class="boto boto-outlined" disabled>Veure detall</button></td>
+            </tr>
+            <tr>
+              <td>Text<br><span class="text-label text-secundari">poc important</span></td>
+              <td><button class="boto boto-text">Cancel·la</button></td>
+              <td><button class="boto boto-text es-hover" style="background: var(--color-secondary)">Cancel·la</button></td>
+              <td><button class="boto boto-text es-focus">Cancel·la</button></td>
+              <td><button class="boto boto-text es-premut">Cancel·la</button></td>
+              <td><button class="boto boto-text" disabled>Cancel·la</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-title">Camps de text</h3>
+      <div class="fila" style="align-items: flex-start">
+        <div class="camp" style="width: 264px">
+          <label for="c1">Correu electrònic</label>
+          <input id="c1" type="email" placeholder="nom@exemple.cat">
+        </div>
+        <div class="camp" style="width: 264px">
+          <label for="c2">Focus</label>
+          <input id="c2" type="text" value="joan@" class="es-focus" style="border-color: var(--color-primary); outline-offset: 0">
+        </div>
+        <div class="camp amb-error" style="width: 264px">
+          <label for="c3">Contrasenya</label>
+          <input id="c3" type="password" value="12345" aria-describedby="c3-error" aria-invalid="true">
+          <p class="missatge-error" id="c3-error"><svg class="icona s" aria-hidden="true"><use href="#i-error"></use></svg>La contrasenya no és correcta. Torna-ho a provar.</p>
+        </div>
+        <div class="camp" style="width: 264px">
+          <label for="c4">Desactivat</label>
+          <input id="c4" type="text" value="Soci núm. 0412" disabled style="background: var(--color-disabled); color: var(--color-on-disabled)">
+        </div>
+      </div>
+
+      <h3 class="text-title">Xips</h3>
+      <div class="fila">
+        <button class="xip filtre" aria-pressed="true">Totes</button>
+        <button class="xip filtre" aria-pressed="false">Cicle</button>
+        <span class="xip xip-estat xip-avis"><svg class="icona s" aria-hidden="true"><use href="#i-avis"></use></svg>Plena</span>
+        <span class="xip xip-estat xip-ok"><svg class="icona s" aria-hidden="true"><use href="#i-ok"></use></svg>Reservada</span>
+      </div>
+
+      <h3 class="text-title">Navegació</h3>
+      <p>Recepció (escriptori): menú lateral. Soci (mòbil): barra inferior amb 4 destinacions (Inici, Reserves, Rutina, Perfil). L'element actiu porta fons <code>secondary</code> i text en negreta, no només color.</p>
+    </section>
+
+    <!-- ============ 7. DIÀLEGS I MISSATGES ============ -->
+    <section class="apartat" aria-labelledby="t-missatges">
+      <h2 id="t-missatges" class="text-headline">7. Diàlegs i missatges</h2>
+      <p>Un bon missatge diu <strong>què ha passat</strong> i <strong>què pot fer l'usuari</strong>, amb les seves paraules i en una sola idea. Els diàlegs només serveixen per confirmar accions.</p>
+      <div class="fila" style="align-items: flex-start">
+        <div class="dialeg" style="position: static; display: block; box-shadow: 0 0 0 1px var(--color-disabled)">
+          <h2 class="text-title">Confirmes la reserva?</h2>
+          <p>Spinning, dimarts a les 19:00 a la Sala 2.</p>
+          <div class="dialeg-accions">
+            <button class="boto boto-text">Cancel·la</button>
+            <button class="boto boto-filled">Reserva</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-m); max-width: 360px">
+          <p class="snackbar"><svg class="icona" aria-hidden="true"><use href="#i-ok"></use></svg>Reserva feta: Spinning, dimarts a les 19:00.</p>
+          <p class="snackbar info"><svg class="icona" aria-hidden="true"><use href="#i-avis"></use></svg>Aquesta classe és plena. Pots apuntar-te a la llista d'espera.</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">✗ Malament</th><th scope="col">✓ Bé</th></tr></thead>
+        <tbody>
+          <tr><td>Error 409</td><td>Aquesta classe és plena. Vols apuntar-te a la llista d'espera?</td></tr>
+          <tr><td>Operació realitzada correctament</td><td>Reserva feta: Spinning, dimarts a les 19:00.</td></tr>
+          <tr><td>Segur?</td><td>Vols anul·lar la reserva de Spinning de dimarts?</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ 8. ACCESSIBILITAT ============ -->
+    <section class="apartat" aria-labelledby="t-a11y">
+      <h2 id="t-a11y" class="text-headline">8. Accessibilitat visual (WCAG 2.2 AA)</h2>
+      <table>
+        <thead><tr><th scope="col">Criteri</th><th scope="col">Com ho complim a GymFlow</th></tr></thead>
+        <tbody>
+          <tr><td>1.4.1 Ús del color</td><td>Errors i estats porten icona i text («⚠ Plena»), no només color.</td></tr>
+          <tr><td>1.4.3 Contrast del text</td><td>Totes les parelles de text ≥ 4,5:1 (test automàtic).</td></tr>
+          <tr><td>1.4.11 Contrast sense text</td><td>Vores dels camps (outline) 4,4:1 i icona primary 5,7:1 sobre el fons (mín. 3:1).</td></tr>
+          <tr><td>2.4.7 Focus visible</td><td>Contorn de 3 px de color primary a tots els controls.</td></tr>
+          <tr><td>2.5.8 Mida de l'objectiu</td><td>Botons i elements de navegació de 48 px d'alt com a mínim.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+
+</html>

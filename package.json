@@ -1,0 +1,12 @@
+{
+  "name": "gymflow",
+  "version": "1.0.0",
+  "description": "GymFlow: plataforma web del Club Esportiu Turó (M07 Desenvolupament d'interfícies)",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0"
+  }
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFlow · Wireframes de Recepció (escriptori)</title>
+  <link rel="stylesheet" href="wireframes.css">
+</head>
+
+<body>
+
+  <!-- Barra d'eines: no forma part del disseny, només serveix per revisar els wireframes -->
+  <div class="eines">
+    <a href="index.html">← Tots els wireframes</a>
+    <strong>Recepció · escriptori · frame 1440 px · 12 columnes · marge 24 px</strong>
+  </div>
+
+  <div class="frame-escriptori">
+
+    <!-- =====================================================
+         PANTALLA 1 · INICI DE SESSIÓ (patró en Z)
+         Logo a dalt a l'esquerra → ajuda a dalt a la dreta →
+         formulari → acció principal a baix a la dreta.
+         ===================================================== -->
+    <section id="login" class="pantalla login" data-grup="recepcio" aria-label="Inici de sessió">
+      <header class="login-capcalera">
+        <div class="placeholder">Logo</div>
+        <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+      </header>
+
+      <form class="login-form caixa">
+        <h1>Inici de sessió</h1>
+
+        <div class="camp">
+          <label for="correu">Correu electrònic</label>
+          <input id="correu" type="email" autocomplete="username">
+        </div>
+
+        <div class="camp">
+          <label for="contrasenya">Contrasenya</label>
+          <input id="contrasenya" type="password" autocomplete="current-password">
+          <p class="nota">Si és incorrecta: missatge d'error amb icona i text a sota del camp.</p>
+        </div>
+
+        <div class="accions">
+          <button type="button" class="enllac">He oblidat la contrasenya</button>
+          <button type="button" class="boto principal" data-pantalla="tauler">Entra</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- =====================================================
+         APLICACIÓ DE RECEPCIÓ: menú lateral (navigation drawer)
+         + barra superior + àrea de contingut.
+         El menú és el mateix a totes les pantalles (consistència).
+         ===================================================== -->
+    <div class="pantalla app-recepcio" id="app" data-grup="arrel" hidden>
+      <nav class="calaix" aria-label="Menú principal" data-grup-nav="recepcio">
+        <div class="placeholder">Logo</div>
+        <button type="button" data-pantalla="tauler" aria-current="page"><span class="icona"></span>Tauler</button>
+        <button type="button" data-pantalla="socis" data-tambe="fitxa"><span class="icona"></span>Socis</button>
+        <button type="button" disabled><span class="icona"></span>Calendari de classes</button>
+        <button type="button" disabled><span class="icona"></span>Control d'accés</button>
+        <p class="nota">Calendari i Control d'accés: fora d'abast aquesta setmana.</p>
+        <button type="button" class="peu" data-pantalla="login"><span class="icona"></span>Tanca la sessió</button>
+      </nav>
+
+      <div class="contingut">
+
+        <!-- ---------- PANTALLA 2 · TAULER (patró en F) ---------- -->
+        <section id="tauler" class="pantalla" data-grup="recepcio" hidden>
+          <header class="barra-superior">
+            <h1>Tauler</h1>
+            <input class="cerca" type="search" placeholder="Cerca un soci" aria-label="Cerca un soci">
+            <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+            <div class="usuari">
+              <div class="avatar placeholder" aria-hidden="true"></div>
+              <span>Laura · Recepció</span>
+            </div>
+          </header>
+
+          <div class="area">
+            <!-- La fila de dalt es llegeix primer (barra horitzontal de la F) -->
+            <div class="kpis">
+              <div class="kpi caixa">
+                <span>Socis dins ara</span>
+                <span class="valor">00</span>
+                <span class="linia curta"></span>
+              </div>
+              <div class="kpi caixa">
+                <span>Reserves d'avui</span>
+                <span class="valor">00</span>
+                <span class="linia curta"></span>
+              </div>
+              <div class="kpi caixa">
+                <span>Classes d'avui</span>
+                <span class="valor">00</span>
+                <span class="linia curta"></span>
+              </div>
+              <div class="kpi caixa">
+                <span>Quotes pendents</span>
+                <span class="valor">00</span>
+                <span class="linia curta"></span>
+              </div>
+            </div>
+
+            <!-- Principal 1,618 : lateral 1 (proporció àuria) -->
+            <div class="tauler-cos">
+              <section class="bloc caixa">
+                <h2>Ocupació de les sales ara</h2>
+                <div class="barra-ocupacio"><span>Sala 1</span><div class="fons"><div class="ple" style="width: 75%"></div></div><span>00/00</span></div>
+                <div class="barra-ocupacio"><span>Sala 2</span><div class="fons"><div class="ple" style="width: 40%"></div></div><span>00/00</span></div>
+                <div class="barra-ocupacio"><span>Sala 3</span><div class="fons"><div class="ple" style="width: 90%"></div></div><span>00/00</span></div>
+                <p class="nota">Cada barra porta el número escrit: no depèn només del color (WCAG 1.4.1).</p>
+              </section>
+
+              <section class="bloc caixa">
+                <h2>Properes classes</h2>
+                <ul class="llista-simple">
+                  <li><span class="linia mitjana"></span><span>00:00</span></li>
+                  <li><span class="linia mitjana"></span><span>00:00</span></li>
+                  <li><span class="linia mitjana"></span><span>00:00</span></li>
+                  <li><span class="linia mitjana"></span><span>00:00</span></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- PANTALLA 3 · LLISTA DE SOCIS (patró en F) ---------- -->
+        <section id="socis" class="pantalla" data-grup="recepcio" hidden>
+          <header class="barra-superior">
+            <h1>Socis</h1>
+            <input class="cerca" type="search" placeholder="Cerca per nom o DNI" aria-label="Cerca per nom o DNI">
+            <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+            <div class="usuari">
+              <div class="avatar placeholder" aria-hidden="true"></div>
+              <span>Laura · Recepció</span>
+            </div>
+          </header>
+
+          <div class="area">
+            <div class="filtres">
+              <button type="button" class="xip actiu">Tots</button>
+              <button type="button" class="xip">Actius</button>
+              <button type="button" class="xip">Quota pendent</button>
+              <button type="button" class="xip">Baixa</button>
+              <button type="button" class="boto principal">+ Alta de soci</button>
+            </div>
+
+            <div class="taula-contenidor">
+              <table class="taula caixa">
+                <thead>
+                  <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">DNI</th>
+                    <th scope="col">Quota</th>
+                    <th scope="col">Estat</th>
+                    <th scope="col">Accions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="linia mitjana"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="xip">Estat</span></td>
+                    <td><button type="button" class="enllac" data-pantalla="fitxa">Obre la fitxa</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="linia mitjana"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="xip">Estat</span></td>
+                    <td><button type="button" class="enllac" data-pantalla="fitxa">Obre la fitxa</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="linia mitjana"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="xip">Estat</span></td>
+                    <td><button type="button" class="enllac" data-pantalla="fitxa">Obre la fitxa</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="linia mitjana"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="linia curta"></span></td>
+                    <td><span class="xip">Estat</span></td>
+                    <td><button type="button" class="enllac" data-pantalla="fitxa">Obre la fitxa</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="nota">L'estat porta sempre text («Actiu», «Quota pendent»), no només un color.</p>
+          </div>
+        </section>
+
+        <!-- ---------- PANTALLA 4 · FITXA DE SOCI ---------- -->
+        <section id="fitxa" class="pantalla" data-grup="recepcio" hidden>
+          <header class="barra-superior">
+            <h1>Fitxa de soci</h1>
+            <button type="button" class="boto" data-pantalla="socis">← Torna a la llista</button>
+            <button type="button" class="boto-icona futur" aria-label="Ajuda">?</button>
+            <div class="usuari">
+              <div class="avatar placeholder" aria-hidden="true"></div>
+              <span>Laura · Recepció</span>
+            </div>
+          </header>
+
+          <div class="area">
+            <div class="fitxa-capcalera caixa">
+              <div class="avatar placeholder">Foto</div>
+              <div>
+                <span class="linia gran" style="width: 240px"></span>
+                <p>Soci núm. 0000 · <span class="xip">Estat</span></p>
+              </div>
+              <div class="accions">
+                <button type="button" class="boto">Edita les dades</button>
+                <!-- Funcionalitat futura: reservem l'espai ara -->
+                <button type="button" class="boto futur">Exporta PDF</button>
+              </div>
+            </div>
+
+            <div class="fitxa-cos">
+              <section class="bloc caixa">
+                <h2>Dades personals</h2>
+                <dl class="dades">
+                  <dt>DNI</dt><dd><span class="linia curta"></span></dd>
+                  <dt>Correu</dt><dd><span class="linia mitjana"></span></dd>
+                  <dt>Telèfon</dt><dd><span class="linia curta"></span></dd>
+                  <dt>Alta</dt><dd><span class="linia curta"></span></dd>
+                </dl>
+              </section>
+
+              <section class="bloc caixa">
+                <h2>Quota i pagaments</h2>
+                <dl class="dades">
+                  <dt>Tipus</dt><dd><span class="linia curta"></span></dd>
+                  <dt>Propera</dt><dd><span class="linia curta"></span></dd>
+                  <dt>Estat</dt><dd><span class="linia curta"></span></dd>
+                </dl>
+                <button type="button" class="boto">Registra un pagament</button>
+              </section>
+
+              <section class="bloc caixa">
+                <h2>Reserves actives</h2>
+                <ul class="llista-simple">
+                  <li><span class="linia mitjana"></span><button type="button" class="enllac">Anul·la</button></li>
+                  <li><span class="linia mitjana"></span><button type="button" class="enllac">Anul·la</button></li>
+                </ul>
+                <p class="nota">«Anul·la» obre un diàleg de confirmació.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // A Recepció, el login és fora del menú: quan entrem, mostrem l'aplicació
+    document.addEventListener('canvi-pantalla', (event) => {
+      const id = event.detail;
+      document.getElementById('login').hidden = id !== 'login';
+      document.getElementById('app').hidden = id === 'login';
+    });
+  </script>
+  <script src="wireframes.js"></script>
+</body>
+
+</html>
