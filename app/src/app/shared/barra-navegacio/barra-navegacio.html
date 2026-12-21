@@ -1,0 +1,16 @@
+<nav aria-label="Navegació principal" class="fixed bottom-0 inset-x-0 border-t border-outline bg-surface">
+  <ul class="flex justify-around">
+    @for (d of destinacions; track d.ruta) {
+      <li>
+        <a
+          [routerLink]="d.ruta"
+          routerLinkActive="text-primary font-semibold border-t-4 border-primary"
+          ariaCurrentWhenActive="page"
+          class="flex min-h-12 items-center px-4 focus-visible:outline-3 focus-visible:outline-primary"
+        >
+          {{ d.text }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
