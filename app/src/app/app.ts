@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { Boto } from './shared/boto/boto';
+import { RouterOutlet } from '@angular/router';
+import { BarraNavegacio } from './shared/barra-navegacio/barra-navegacio';
 
 @Component({
-  imports: [Boto],
+  imports: [RouterOutlet, BarraNavegacio],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

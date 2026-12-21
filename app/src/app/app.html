@@ -1,15 +1,4 @@
-<main class="max-w-md mx-auto p-4">
-  <h1 class="text-3xl font-bold text-primary">GymFlow</h1>
-  <p class="mt-2">Hola, Joan! La teva propera classe:</p>
-
-  <article class="mt-4 p-4 rounded-2xl border border-outline">
-    <h2 class="text-xl font-semibold">Ioga</h2>
-    <p>Dilluns 18:00 · Sala 1 · 4 places lliures</p>
-  </article>
-
-  <div class="mt-6 flex flex-wrap gap-4">
-    <app-boto>Reserva</app-boto>
-    <app-boto variant="secondary">Veure calendari</app-boto>
-    <app-boto [disabled]="true">Classe plena</app-boto>
-  </div>
+<main class="max-w-md mx-auto p-4 pb-24">
+  <router-outlet />
 </main>
+<app-barra-navegacio />
