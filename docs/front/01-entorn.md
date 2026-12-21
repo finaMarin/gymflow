@@ -4,8 +4,8 @@
 
 | Eina | Versió | Com ho he comprovat |
 | --- | --- | --- |
-| Node.js | _(resultat de `node -v`)_ | `node -v` |
-| npm | _(resultat de `npm -v`)_ | `npm -v` |
+| Node.js | v26.13.0 | `node -v` |
+| npm | 11.20.0 | `npm -v` |
 | Angular CLI | 22.3.2 | `ng version` |
 | Angular | 22.3 | `ng version` |
 | Tailwind CSS | 4.3 | `app/package.json` |
