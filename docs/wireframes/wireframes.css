@@ -206,32 +206,6 @@ h1, h2, h3, p {
 }
 
 /* ============================================================
-   GRAELLA VISIBLE (botó «Mostra la graella»)
-   Escriptori: 12 columnes · marge 24 px · gutter 24 px
-   Mòbil: 4 columnes · marge 16 px · gutter 16 px
-   ============================================================ */
-.graella {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  grid-template-columns: repeat(var(--columnes), 1fr);
-  gap: var(--gutter);
-  padding: 0 var(--marge);
-}
-
-.graella span {
-  background: rgba(255, 0, 0, 0.08);
-  border-left: 1px solid rgba(255, 0, 0, 0.3);
-  border-right: 1px solid rgba(255, 0, 0, 0.3);
-}
-
-body.amb-graella .graella {
-  display: grid;
-}
-
-/* ============================================================
    RECEPCIÓ · ESCRIPTORI (frame de 1440 px)
    ============================================================ */
 .frame-escriptori {
@@ -242,9 +216,6 @@ body.amb-graella .graella {
   margin: var(--s-l) auto;
   background: var(--wf-fons);
   border: 2px solid var(--wf-vora);
-  --columnes: 12;
-  --marge: 24px;
-  --gutter: 24px;
 }
 
 /* --- Inici de sessió (patró en Z) --- */
@@ -578,9 +549,6 @@ body.amb-graella .graella {
   min-height: 720px;
   background: var(--wf-caixa);
   border: 2px solid var(--wf-vora);
-  --columnes: 4;
-  --marge: 16px;
-  --gutter: 16px;
 }
 
 .mobil-capcalera {

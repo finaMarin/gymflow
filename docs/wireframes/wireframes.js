@@ -1,5 +1,5 @@
 // GymFlow · Navegació dels wireframes (setmana 10)
-// Mostra una pantalla i amaga les altres, i encén/apaga la graella.
+// Mostra una pantalla i amaga les altres.
 
 // Mostra la pantalla amb aquest id dins del seu grup (data-grup)
 function mostraPantalla(id) {
@@ -39,20 +39,3 @@ if (location.hash && document.getElementById(location.hash.slice(1))?.classList.
   mostraPantalla(location.hash.slice(1));
   window.scrollTo(0, 0);
 }
-
-// Botó «Mostra la graella»
-const botoGraella = document.getElementById('boto-graella');
-if (botoGraella) {
-  botoGraella.addEventListener('click', () => {
-    const activa = document.body.classList.toggle('amb-graella');
-    botoGraella.setAttribute('aria-pressed', activa);
-  });
-}
-
-// Crea les columnes de la graella dins de cada frame
-document.querySelectorAll('.graella').forEach((graella) => {
-  const columnes = Number(getComputedStyle(graella).getPropertyValue('--columnes'));
-  for (let i = 0; i < columnes; i++) {
-    graella.appendChild(document.createElement('span'));
-  }
-});
