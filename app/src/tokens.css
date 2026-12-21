@@ -1,0 +1,23 @@
+/* Generat per scripts/tokens-css.mjs. No l'editis a mà: canvia el tokens.json. */
+@theme {
+  --color-primary: #0B6E4F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #064E3B;
+  --color-secondary: #D9F0E5;
+  --color-on-secondary: #064E3B;
+  --color-surface: #F3F4F6;
+  --color-on-surface: #1C1B1F;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-variant: #4B5563;
+  --color-outline: #6B7280;
+  --color-disabled: #E5E7EB;
+  --color-on-disabled: #4B5563;
+  --color-error: #B42318;
+  --color-on-error: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-info: #2563EB;
+  --color-on-info: #FFFFFF;
+}

@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "./tokens.css";
+
+body {
+  @apply bg-surface text-on-surface;
+}
