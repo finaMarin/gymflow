@@ -5,7 +5,7 @@ Plataforma web del **Club Esportiu Turó** · M07 Desenvolupament d'interfícies
 ## Disseny fet amb HTML i CSS (en lloc de Figma)
 
 No vaig poder fer servir el compte d'estudiant de Figma, així que les pàgines que el
-projecte demana a Figma (Wireframes i Guia d'estil) estan fetes amb HTML, CSS i
+projecte demana a Figma (Wireframes, Guia d'estil i Mockups) estan fetes amb HTML, CSS i
 JavaScript, sense cap framework. Per veure-les, obre els fitxers amb el navegador.
 
 | Pàgina de Figma | Equivalent en aquest repositori | Setmana |
@@ -13,14 +13,16 @@ JavaScript, sense cap framework. Per veure-les, obre els fitxers amb el navegado
 | Wireframes | [`docs/wireframes/index.html`](docs/wireframes/index.html) | 10 |
 | Guia d'estil | [`docs/disseny/guia-estil.html`](docs/disseny/guia-estil.html) i [`guia-estil.md`](docs/disseny/guia-estil.md) | 10 |
 | Variables (Local variables) | [`docs/disseny/tokens.json`](docs/disseny/tokens.json) → [`tokens.css`](docs/disseny/tokens.css) | 10 |
+| Mockups + prototip | [`docs/mockups/index.html`](docs/mockups/index.html) | 11 |
 
 ## Estructura
 
 ```
 gymflow/
 ├── docs/
-│   ├── disseny/       # briefing, personas, mapa, esbossos, guia d'estil, tokens
-│   └── wireframes/    # setmana 10: 6 pantalles en escala de grisos
+│   ├── disseny/       # briefing, personas, mapa, esbossos, guia d'estil, tokens, 04-prova.md
+│   ├── wireframes/    # setmana 10: 6 pantalles en escala de grisos
+│   └── mockups/       # setmana 11: mockups i prototip «reservar una classe»
 ├── tests/             # tests de validació del disseny (Jest)
 ├── package.json
 └── README.md
