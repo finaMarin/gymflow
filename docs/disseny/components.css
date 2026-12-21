@@ -1,0 +1,340 @@
+/* ============================================================
+   GymFlow · Components de la guia d'estil
+   Botons, camps, xips, targetes, diàleg i snackbar.
+   REGLA: aquí no hi ha cap color escrit a mà, només var(--...)
+   de tokens.css. Si vols canviar un color, canvia'l als tokens.
+   ============================================================ */
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* Escala tipogràfica: 36 · 28 · 22 · 16 · 14 */
+.text-display { font-size: var(--font-size-display); font-weight: var(--font-weight-bold); line-height: 1.2; }
+.text-headline { font-size: var(--font-size-headline); font-weight: var(--font-weight-bold); line-height: 1.25; }
+.text-title { font-size: var(--font-size-title); font-weight: var(--font-weight-semibold); line-height: 1.3; }
+.text-body { font-size: var(--font-size-body); font-weight: var(--font-weight-regular); }
+.text-label { font-size: var(--font-size-label); font-weight: var(--font-weight-medium); }
+.text-secundari { color: var(--color-on-surface-variant); }
+
+/* Icones SVG (contorn, 24 px per defecte) */
+.icona {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icona.s { width: var(--size-icon-s); height: var(--size-icon-s); }
+.icona.l { width: var(--size-icon-l); height: var(--size-icon-l); }
+
+/* Focus visible obligatori (WCAG 2.4.7) a tots els controls */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   BOTONS: filled (principal), outlined (secundari), text
+   Estats: normal · hover · focus · premut · desactivat
+   ============================================================ */
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-height: var(--size-touch-target); /* 48 px: objectiu tàctil (2.5.8) */
+  padding: 0 var(--space-l);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+/* Filled: acció principal (Reservar) */
+.boto-filled {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.boto-filled:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Outlined: acció secundària (Veure detall, Cancel·la) */
+.boto-outlined {
+  background: var(--color-surface-container);
+  border-color: var(--color-outline);
+  color: var(--color-primary);
+}
+
+.boto-outlined:hover {
+  background: var(--color-secondary);
+}
+
+/* Text: acció de poca importància */
+.boto-text {
+  background: transparent;
+  color: var(--color-primary);
+  padding: 0 var(--space-m);
+}
+
+.boto-text:hover {
+  background: var(--color-secondary);
+}
+
+/* Premut: el botó «s'enfonsa» una mica */
+.boto:active,
+.boto.es-premut {
+  transform: scale(0.97);
+}
+
+/* Desactivat: gris, però el text es continua llegint (6,1:1) */
+.boto:disabled,
+.boto.es-desactivat {
+  background: var(--color-disabled);
+  border-color: var(--color-disabled);
+  color: var(--color-on-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Botó d'icona rodó (ajuda ?, micròfon) */
+.boto-icona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-on-surface);
+  cursor: pointer;
+}
+
+.boto-icona:hover {
+  background: var(--color-secondary);
+}
+
+/* Classes per mostrar els estats a la guia d'estil (simulen hover i focus) */
+.boto-filled.es-hover { background: var(--color-primary-hover); }
+.boto-outlined.es-hover { background: var(--color-secondary); }
+.es-focus { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+/* ============================================================
+   CAMPS DE TEXT
+   ============================================================ */
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.camp label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+}
+
+.camp input {
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-m);
+  border: 1px solid var(--color-outline); /* vora 4,4:1 (1.4.11 demana 3:1) */
+  border-radius: var(--radius-s);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font: inherit;
+}
+
+.camp input:hover {
+  border-color: var(--color-on-surface);
+}
+
+.camp input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  border-color: var(--color-primary);
+}
+
+/* Error: vora vermella + icona + text (mai només color, 1.4.1) */
+.camp.amb-error input {
+  border: 2px solid var(--color-error);
+}
+
+.missatge-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-error);
+  font-size: var(--font-size-label);
+}
+
+/* ============================================================
+   XIPS: filtres per tipus de classe i estats («Plena»)
+   ============================================================ */
+.xip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 32px;
+  padding: 0 var(--space-m);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-s);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Els xips de filtre tenen 32 px d'alt, però l'àrea tàctil arriba a 48 px */
+.xip.filtre {
+  position: relative;
+}
+
+.xip.filtre::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+.xip[aria-pressed="true"] {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+/* Xip d'estat (no és un botó) */
+.xip-estat {
+  cursor: default;
+}
+
+.xip-avis {
+  background: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-on-warning);
+}
+
+.xip-ok {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-on-success);
+}
+
+/* ============================================================
+   TARGETES
+   ============================================================ */
+.targeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border: 1px solid var(--color-disabled);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-container);
+}
+
+/* ============================================================
+   DIÀLEG (només per a accions que cal confirmar)
+   Fem servir l'etiqueta <dialog> d'HTML: ja porta el focus
+   dins del diàleg i es tanca amb la tecla Esc.
+   ============================================================ */
+.dialeg {
+  width: min(312px, calc(100% - 2 * var(--space-l)));
+  padding: var(--space-l);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.dialeg::backdrop {
+  /* capa fosca (scrim): el color del text al 50 %, sense escriure cap color a mà */
+  background: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
+}
+
+.dialeg h2 {
+  margin-bottom: var(--space-m);
+}
+
+.dialeg-accions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+/* ============================================================
+   SNACKBAR (missatge breu de resultat)
+   ============================================================ */
+.snackbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-s);
+  background: var(--color-success);
+  color: var(--color-on-success);
+  font-weight: var(--font-weight-medium);
+}
+
+.snackbar.info {
+  background: var(--color-info);
+  color: var(--color-on-info);
+}
+
+/* ============================================================
+   LOGOTIP: versió completa (símbol + nom) i compacta (només símbol)
+   ============================================================ */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  color: var(--logo-text);
+  text-decoration: none;
+}
+
+.logo svg {
+  width: var(--size-icon-l);
+  height: var(--size-icon-l);
+}
+
+/* Versió per a fons clar */
+.logo,
+.logo-clar {
+  --logo-fons: var(--color-primary);
+  --logo-figura: var(--color-on-primary);
+  --logo-text: var(--color-on-secondary);
+}
+
+/* Versió per a fons fosc */
+.logo-fosc {
+  --logo-fons: var(--color-on-primary);
+  --logo-figura: var(--color-primary);
+  --logo-text: var(--color-on-primary);
+}

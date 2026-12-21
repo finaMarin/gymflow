@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFlow · Wireframes (setmana 10)</title>
+  <link rel="stylesheet" href="wireframes.css">
+  <style>
+    .portada { max-width: 720px; margin: 0 auto; padding: var(--s-xl) var(--s-m); display: flex; flex-direction: column; gap: var(--s-l); }
+    .portada ul { margin: 0; padding-left: var(--s-l); }
+    .portada a { color: var(--wf-text); font-weight: 700; }
+  </style>
+</head>
+
+<body>
+  <main class="portada">
+    <h1>GymFlow · Wireframes de baixa fidelitat</h1>
+    <p>Setmana 10. Fets en HTML i CSS en lloc de Figma, en escala de grisos: aquí es decideix
+      l'estructura, no els colors.</p>
+
+    <section class="caixa" style="padding: var(--s-l)">
+      <h2>Recepció · escriptori (1440 px · 12 columnes · marge 24 px)</h2>
+      <p>Menú lateral fix. Es pot navegar entre les pantalles.</p>
+      <ul>
+        <li><a href="recepcio.html">1 · Inici de sessió → 2 · Tauler → 3 · Llista de socis → 4 · Fitxa de soci</a></li>
+      </ul>
+    </section>
+
+    <section class="caixa" style="padding: var(--s-l)">
+      <h2>Soci · mòbil (360 px · 4 columnes · marge 16 px)</h2>
+      <p>Barra de navegació inferior amb 4 destinacions.</p>
+      <ul>
+        <li><a href="soci.html">5 · Inici i 6 · Calendari de reserves</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Llegenda</h2>
+      <ul>
+        <li>Caixa amb una X: lloc reservat per a una imatge o el logotip.</li>
+        <li>Línia discontínua: funcionalitat futura amb l'espai ja reservat (ajuda «?», «Exporta PDF», micròfon).</li>
+        <li>Text en cursiva amb ✎: nota sobre el comportament de l'element.</li>
+        <li>Botó «Mostra la graella»: ensenya les columnes i els marges del frame.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+
+</html>

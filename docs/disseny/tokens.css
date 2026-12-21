@@ -1,0 +1,62 @@
+/* ============================================================
+   GymFlow · Design tokens en CSS
+   Còpia dels valors de docs/disseny/tokens.json com a variables CSS.
+   Si canvies un valor, canvia'l als DOS fitxers:
+   el test tests/tokens-css.test.js comprova que coincideixin.
+   (A la setmana 12 això ho farà un script automàticament.)
+   ============================================================ */
+:root {
+  /* Color: per rol, no per nom */
+  --color-primary: #0B6E4F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #064E3B;
+  --color-secondary: #D9F0E5;
+  --color-on-secondary: #064E3B;
+  --color-surface: #F3F4F6;
+  --color-on-surface: #1C1B1F;
+  --color-surface-container: #FFFFFF;
+  --color-on-surface-variant: #4B5563;
+  --color-outline: #6B7280;
+  --color-disabled: #E5E7EB;
+  --color-on-disabled: #4B5563;
+  --color-error: #B42318;
+  --color-on-error: #FFFFFF;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-info: #2563EB;
+  --color-on-info: #FFFFFF;
+
+  /* Tipografia */
+  --font-family: Inter, system-ui, sans-serif;
+  --font-size-label: 14px;
+  --font-size-body: 16px;
+  --font-size-title: 22px;
+  --font-size-headline: 28px;
+  --font-size-display: 36px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height: 1.5;
+
+  /* Espaiat (base 8 px) */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Cantonades */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-full: 999px;
+
+  /* Mides */
+  --size-touch-target: 48px;
+  --size-icon-s: 16px;
+  --size-icon-m: 24px;
+  --size-icon-l: 32px;
+}
