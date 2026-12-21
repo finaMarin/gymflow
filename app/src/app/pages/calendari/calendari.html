@@ -1,0 +1,13 @@
+<h1 class="text-3xl font-bold text-primary">Calendari</h1>
+
+<p aria-live="polite" class="mt-2 font-semibold text-success">{{ missatge() }}</p>
+
+<ul class="mt-4 flex flex-col gap-4">
+  @for (classe of classes; track classe.id) {
+    <li>
+      <app-targeta-classe [classe]="classe" (reserva)="reservar($event)" />
+    </li>
+  } @empty {
+    <li>Avui no hi ha classes</li>
+  }
+</ul>
